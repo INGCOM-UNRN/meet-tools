@@ -122,3 +122,13 @@ async def test_la_extension_conecta_desde_la_pagina_de_meet():
             assert daemon.active_tabs_count == 1
     finally:
         await daemon.stop()
+
+
+def test_nombre_mdns_no_publica_el_pin():
+    """El nombre de la instancia mDNS lo lee cualquiera en la red: no puede llevar el PIN."""
+    from meet_tools.daemon import MeetDaemon
+
+    daemon = MeetDaemon(host="0.0.0.0", port=8765, pin="987654")
+    assert daemon._mdns_publisher is not None
+    assert "987654" not in daemon._mdns_publisher.service_name
+    assert len(daemon._mdns_publisher.service_name.encode()) <= 63

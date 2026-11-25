@@ -2,6 +2,7 @@
 
 import asyncio
 import logging
+import socket
 from typing import Any, Dict, Optional, Set
 import websockets
 from websockets.asyncio.server import Server, serve
@@ -91,7 +92,8 @@ class MeetDaemon:
         self._mdns_publisher: Optional[MdnsPublisher] = None
         if self.enable_mdns and self.port > 0:
             self._mdns_publisher = MdnsPublisher(
-                service_name=f"MeetBridge-{self.pin or 'open'}",
+                # Sin el PIN: el nombre lo ve cualquiera en la red con un explorador de mDNS.
+                service_name=f"MeetBridge-{socket.gethostname()}"[:63],
                 service_type="_meet-bridge._tcp.local.",
                 port=self.port,
                 properties={
