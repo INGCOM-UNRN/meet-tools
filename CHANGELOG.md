@@ -4,6 +4,16 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/);
 versiones según [SemVer](https://semver.org/lang/es/).
 
+## [Sin publicar]
+
+### Seguridad
+
+- El daemon se anunciaba por mDNS como `MeetBridge-<PIN>`: cualquiera en la red podía leer el PIN con un explorador de mDNS y emparejarse. Ahora se anuncia como `MeetBridge-<nombre de la PC>`.
+
+### Agregado
+
+- `SPEC_CLIENT.md`: especificación del cliente Android, escrita contra el comportamiento real del daemon 1.3.1.
+
 ## [1.3.1] - 2026-10-28
 
 ### Corregido
